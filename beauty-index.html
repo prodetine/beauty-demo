@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СТУДИЯ ИВЫ — салон красоты в Александрове</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #faf6f0;
+    --bg-soft: #f1e9de;
+    --line: #ddd0bd;
+    --ink: #2c2521;
+    --ink-dim: #8a7c6c;
+    --plum: #8a4a4f;
+    --plum-bright: #a85a5f;
+    --sage: #818f73;
+    --card: #ffffff;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.55;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    line-height:1.05;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:26px 0;
+    background:rgba(250,246,240,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid transparent;
+    transition:.3s;
+  }
+  header.scrolled{border-color:var(--line);}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;font-style:italic;
+    letter-spacing:0.01em;
+  }
+  nav{display:flex;gap:38px;font-size:13.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  nav a{transition:.25s;position:relative;}
+  nav a:hover{color:var(--plum);}
+  .header-cta{
+    font-size:13px;
+    border:1px solid var(--ink);
+    padding:11px 24px;
+    border-radius:30px;
+    transition:.25s;
+  }
+  .header-cta:hover{background:var(--ink);color:var(--bg);}
+  @media (max-width:780px){ nav{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100svh;
+    display:flex;align-items:center;
+    padding-top:100px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:70px;
+    align-items:center;
+    width:100%;
+  }
+  .hero-eyebrow{
+    font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--plum);
+    margin-bottom:24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .hero-eyebrow::before{content:"";width:30px;height:1px;background:var(--plum);}
+  .hero h1{
+    font-size:clamp(46px,6.4vw,84px);
+    font-weight:500;
+  }
+  .hero h1 em{font-style:italic;color:var(--plum);font-weight:500;}
+  .hero-sub{
+    margin-top:28px;max-width:420px;
+    color:var(--ink-dim);font-size:16.5px;
+  }
+  .hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 32px;font-size:13.5px;letter-spacing:0.03em;
+    border-radius:30px;cursor:pointer;transition:.25s;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--plum);color:#fff;}
+  .btn-primary:hover{background:var(--plum-bright);transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg);}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:4px;
+    overflow:hidden;
+    background:linear-gradient(155deg, #f1e3da, #e3cabb 60%, #d9b8a8);
+  }
+  .hero-visual::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 75% 20%, rgba(138,74,79,0.16), transparent 55%);
+  }
+  .hero-tag{
+    position:absolute;bottom:28px;left:28px;
+    background:var(--card);
+    padding:18px 24px;
+    border-radius:3px;
+    box-shadow:0 18px 40px rgba(44,37,33,0.12);
+  }
+  .hero-tag .stars{color:var(--plum);font-size:14px;letter-spacing:2px;}
+  .hero-tag .txt{font-size:12.5px;color:var(--ink-dim);margin-top:6px;}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{aspect-ratio:16/11;order:-1;}
+  }
+
+  /* ===== STRIP ===== */
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .strip .wrap{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  .strip-item{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:18px;color:var(--ink-dim);
+  }
+
+  /* ===== SECTION ===== */
+  .section{padding:130px 0;}
+  .section-alt{background:var(--bg-soft);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:64px;gap:30px;flex-wrap:wrap;
+  }
+  .eyebrow{
+    color:var(--plum);font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;
+  }
+  .section-head h2{font-size:clamp(36px,4.6vw,54px);}
+  .section-desc{max-width:320px;color:var(--ink-dim);font-size:14.5px;padding-bottom:8px;}
+
+  /* ===== SERVICES (tabs feel via grouped cards) ===== */
+  .service-groups{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:1px;background:var(--line);border:1px solid var(--line);
+  }
+  .service-group{background:var(--card);padding:42px;}
+  .service-group h3{
+    font-size:24px;margin-bottom:24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .service-group h3::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--plum);
+  }
+  .service-line{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:13px 0;border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .service-line:last-child{border-bottom:none;}
+  .service-line .name{color:var(--ink);}
+  .service-line .price{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--plum);white-space:nowrap;
+  }
+  @media (max-width:780px){ .service-groups{grid-template-columns:1fr;} }
+
+  /* ===== MASTERS ===== */
+  .masters-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:34px;
+  }
+  .master-card{text-align:left;}
+  .master-card .photo{
+    aspect-ratio:4/5;border-radius:4px;margin-bottom:22px;
+    background:linear-gradient(160deg,#f1e3da,#dcb9aa);
+    position:relative;overflow:hidden;
+  }
+  .master-card .photo::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 25%, rgba(138,74,79,0.14), transparent 60%);
+  }
+  .master-card h3{font-size:25px;margin-bottom:4px;}
+  .master-card .role{
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--plum);margin-bottom:14px;
+  }
+  .master-card p{color:var(--ink-dim);font-size:14px;line-height:1.65;}
+  @media (max-width:820px){ .masters-row{grid-template-columns:1fr;max-width:380px;margin:0 auto;} }
+
+  /* ===== WHY US / FEATURES ===== */
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:50px;
+  }
+  .feature{text-align:left;}
+  .feature .ico{
+    width:50px;height:50px;border-radius:50%;
+    border:1px solid var(--plum);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond';font-size:20px;font-style:italic;color:var(--plum);
+    margin-bottom:22px;
+  }
+  .feature h4{font-size:21px;margin-bottom:10px;font-weight:600;font-family:'Manrope';text-transform:none;}
+  .feature p{color:var(--ink-dim);font-size:14px;line-height:1.6;}
+  @media (max-width:780px){ .features{grid-template-columns:1fr;gap:38px;} }
+
+  /* ===== GALLERY ===== */
+  .gallery{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .gallery-card{
+    aspect-ratio:3/4;border-radius:4px;overflow:hidden;position:relative;
+    background:linear-gradient(165deg,#f3e6dd,#dab9aa 80%);
+  }
+  .gallery-card:nth-child(2n)::after{background:radial-gradient(circle at 70% 70%, rgba(129,143,115,0.18), transparent 60%);}
+  .gallery-card::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 25%, rgba(138,74,79,0.14), transparent 55%);
+  }
+  .gallery-card .tag{
+    position:absolute;bottom:16px;left:16px;
+    font-family:'Cormorant Garamond';font-style:italic;font-size:15px;color:#fff;
+  }
+  @media (max-width:820px){ .gallery{grid-template-columns:repeat(2,1fr);} }
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;
+  }
+  .contact-info .item{padding:24px 0;border-bottom:1px solid var(--line);}
+  .contact-info .item .label{
+    font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--plum);margin-bottom:8px;
+  }
+  .contact-info .item .value{font-size:19px;}
+  .contact-info .item .value-sub{color:var(--ink-dim);font-size:13.5px;margin-top:4px;}
+
+  .booking-card{
+    background:var(--card);border-radius:4px;padding:46px;
+    box-shadow:0 22px 50px rgba(44,37,33,0.08);
+  }
+  .booking-card h3{font-size:32px;margin-bottom:10px;}
+  .booking-card p{color:var(--ink-dim);font-size:14px;margin-bottom:30px;}
+  .booking-card .btn{width:100%;justify-content:center;margin-bottom:12px;}
+
+  @media (max-width:820px){ .contact-grid{grid-template-columns:1fr;gap:44px;} }
+
+  /* ===== FOOTER ===== */
+  footer{padding:50px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .foot-logo{font-family:'Cormorant Garamond';font-style:italic;font-size:19px;color:var(--ink-dim);}
+  footer .foot-note{font-size:12.5px;color:var(--ink-dim);opacity:0.75;}
+
+  ::selection{background:var(--plum);color:#fff;}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--plum);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="logo">Студия Ивы</div>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#gallery">Работы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="header-cta">Записаться</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow">Салон красоты · Александров</div>
+      <h1>Красота —<br>это <em>забота</em><br>о себе</h1>
+      <p class="hero-sub">Стрижки, окрашивание, уход за волосами и маникюр в спокойной атмосфере. Один мастер на весь визит — без спешки и очередей.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Записаться →</a>
+        <a href="#services" class="btn btn-ghost">Цены и услуги</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-tag">
+        <div class="stars">★★★★★</div>
+        <div class="txt">4.9 · по отзывам клиентов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="strip-item">Стрижки</span>
+    <span class="strip-item">Окрашивание</span>
+    <span class="strip-item">Уход за волосами</span>
+    <span class="strip-item">Маникюр</span>
+    <span class="strip-item">Укладки</span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Прайс</div>
+        <h2>Услуги и цены</h2>
+      </div>
+      <p class="section-desc">Точную стоимость окрашивания мастер озвучит на консультации — она зависит от длины и густоты волос.</p>
+    </div>
+
+    <div class="service-groups">
+      <div class="service-group">
+        <h3>Волосы</h3>
+        <div class="service-line"><span class="name">Женская стрижка</span><span class="price">от 1200 ₽</span></div>
+        <div class="service-line"><span class="name">Окрашивание в один тон</span><span class="price">от 2800 ₽</span></div>
+        <div class="service-line"><span class="name">Сложное окрашивание</span><span class="price">от 4500 ₽</span></div>
+        <div class="service-line"><span class="name">Укладка</span><span class="price">от 900 ₽</span></div>
+        <div class="service-line"><span class="name">Уход и восстановление</span><span class="price">от 1500 ₽</span></div>
+      </div>
+      <div class="service-group">
+        <h3>Ногти</h3>
+        <div class="service-line"><span class="name">Маникюр классический</span><span class="price">от 1000 ₽</span></div>
+        <div class="service-line"><span class="name">Маникюр с покрытием гель-лак</span><span class="price">от 1600 ₽</span></div>
+        <div class="service-line"><span class="name">Наращивание ногтей</span><span class="price">от 2200 ₽</span></div>
+        <div class="service-line"><span class="name">Снятие покрытия</span><span class="price">от 400 ₽</span></div>
+        <div class="service-line"><span class="name">Дизайн (за ноготь)</span><span class="price">от 100 ₽</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="masters">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Команда</div>
+        <h2>Мастера студии</h2>
+      </div>
+      <p class="section-desc">Каждая запись — к конкретному мастеру, чтобы вы знали, к кому идёте.</p>
+    </div>
+
+    <div class="masters-row">
+      <div class="master-card">
+        <div class="photo"></div>
+        <h3>Марина</h3>
+        <div class="role">Колорист · 8 лет</div>
+        <p>Сложное окрашивание, коррекция цвета после неудачных экспериментов. Подбирает оттенок под тон кожи, а не по тренду.</p>
+      </div>
+      <div class="master-card">
+        <div class="photo"></div>
+        <h3>Алина</h3>
+        <div class="role">Стилист-парикмахер · 5 лет</div>
+        <p>Стрижки и укладки. Слушает, что хочет клиент, прежде чем взять ножницы — никаких «доверьтесь мне» без разговора.</p>
+      </div>
+      <div class="master-card">
+        <div class="photo"></div>
+        <h3>Полина</h3>
+        <div class="role">Мастер маникюра · 4 года</div>
+        <p>Аккуратная работа и стерильные инструменты — каждый набор в индивидуальной упаковке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Почему к нам</div>
+        <h2>Что мы ценим</h2>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="ico">01</div>
+        <h4>Один мастер на визит</h4>
+        <p>Без передачи «из рук в руки» — вы работаете с одним человеком от начала до конца.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">02</div>
+        <h4>Честная консультация</h4>
+        <p>Скажем заранее, если результат, который вы хотите, потребует нескольких визитов — без сюрпризов в чеке.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">03</div>
+        <h4>Запись день в день</h4>
+        <p>Часто можем принять в тот же день — просто напишите и спросите свободное окно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Портфолио</div>
+        <h2>Последние работы</h2>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-card"><span class="tag">Окрашивание</span></div>
+      <div class="gallery-card"><span class="tag">Стрижка</span></div>
+      <div class="gallery-card"><span class="tag">Маникюр</span></div>
+      <div class="gallery-card"><span class="tag">Укладка</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Контакты</div>
+      <h2 style="margin-bottom:40px;">Где нас найти</h2>
+
+      <div class="contact-info">
+        <div class="item">
+          <div class="label">Адрес</div>
+          <div class="value">г. Александров, ул. Институтская, 7</div>
+          <div class="value-sub">2 этаж, домофон 15</div>
+        </div>
+        <div class="item">
+          <div class="label">Телефон / WhatsApp</div>
+          <div class="value">+7 915 000-00-00</div>
+        </div>
+        <div class="item">
+          <div class="label">Часы работы</div>
+          <div class="value">Пн–Сб: 9:00–20:00</div>
+          <div class="value-sub">Вс — по предварительной записи</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <h3>Записаться</h3>
+      <p>Напишите или позвоните — подберём удобное время и мастера под вашу задачу.</p>
+      <a href="https://wa.me/79150000000" class="btn btn-primary">Написать в WhatsApp</a>
+      <a href="tel:+79150000000" class="btn btn-ghost">Позвонить</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">Студия Ивы</div>
+    <div class="foot-note">© 2026 Салон красоты «Студия Ивы», Александров. Демо-сайт.</div>
+  </div>
+</footer>
+
+</body>
+</html>
